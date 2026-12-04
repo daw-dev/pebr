@@ -1,9 +1,11 @@
 name: Build and publish Slidev
 
+# GitHub Pages setting: Settings -> Pages -> Source: Deploy from a branch -> gh-pages / (root)
+
 on:
   push:
-    branches-ignore:
-      - gh-pages
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -30,7 +32,8 @@ jobs:
         run: npm ci
 
       - name: Build Slidev site
-        run: npm run build
+        # Project pages live at /<repo>/, so asset URLs must use that base path.
+        run: npm run build -- --base "/${GITHUB_REPOSITORY#*/}/"
 
       - name: Publish to gh-pages
         uses: peaceiris/actions-gh-pages@v4
