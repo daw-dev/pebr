@@ -17,113 +17,15 @@ hideInToc: true
 <Toc minDepth="1" maxDepth="1" />
 
 ---
-
-# The Problem
-
-![CAS Linked List](/images/cas-list.svg)
-
+src: ./chapters/01.md
 ---
 
-# The Desired Solution
-
-- **Robust**: A non-cooperative thread does not prevent the other threads from reclaiming an unbounded number of blocks;
-- **Fast**: Significant time overhead is not incurred due to, e.g., expensive fence synchronization for each dereference
-    to the shared memory;
-- **Compact**: Significant space overhead is not incurred due to, e.g., per-block metadata;
-- **Self-contained**: It neither relies on special hardware/OS supports nor intrusively affects execution environments,
-    e.g., installing an interrupt handler;
-- **Widely applicable**: It supports a variety of data structures without significant restrictions.
+Chapter 1: Problem statement and desired solution
 
 ---
+src: ./chapters/02.md
+---
 
-# Example
+Chapter 2: Example and previous techniques
 
-## Treiber's stack
-
-````md magic-move
-```rust {*} {lines:true}
-struct Node<T> {
-    data: T,
-    next: *mut Node<T>,
-}
-
-struct Stack<T> {
-    head: Atomic<*mut Node<T>>, // initially null
-}
-```
-```rust {*} {lines:true}
-impl<T> Stack<T> {
-    pub fn push(&self, data: T) {
-        todo!()
-    }
-
-    pub fn pop(&self) -> Option<T> {
-        todo!()
-    }
-}
-```
-```rust {*} {lines:true}
-impl<T> Stack<T> {
-    pub fn push(&self, data: T) {
-        let node = Node::new(data);
-
-        loop {
-            let cur = self.head.load();
-            (*node).next = cur;
-
-            if self.head.cas(cur, node)
-            {
-                break;
-            }
-        }
-    }
-
-    pub fn pop(&self) -> Option<T> {
-        todo!()
-    }
-}
-```
-```rust {*} {lines:true}
-impl<T> Stack<T> {
-    pub fn push(&self, data: T) {
-        // ...
-    }
-
-    pub fn pop(&self) -> Option<T> {
-        todo!()
-    }
-}
-```
-```rust {*} {lines:true}
-impl<T> Stack<T> {
-    pub fn push(&self, data: T) {
-        // ...
-    }
-
-    pub fn pop(&self) -> Option<T> {
-        loop {
-            let cur = self.head.load();
-            if cur.is_null() { return None; }
-
-            let next = (*cur).next;
-            if self.head.cas(cur, next)
-            {
-                drop(cur); // unsafe reclamation
-                return Some((*cur).data);
-            }
-        }
-    }
-}
-```
-```rust {*} {lines:true}
-impl<T> Stack<T> {
-    pub fn push(&self, data: T) {
-        // ...
-    }
-
-    pub fn pop(&self) -> Option<T> {
-        // ...
-    }
-}
-```
-````
+---
