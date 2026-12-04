@@ -102,24 +102,14 @@ impl<T> Stack<T> {
 
     pub fn pop(&self) -> Option<T> {
         loop {
-            let cur = self.head.load(Ordering::Acquire);
-            if cur.is_null() {
-                return None;
-            }
+            let cur = self.head.load();
+            if cur.is_null() { return None; }
 
-            let next = unsafe { (*cur).next };
-            if self
-                .head
-                .compare_exchange_weak(cur, next, Ordering::Release, Ordering::Relaxed)
-                .is_ok()
+            let next = (*cur).next;
+            if self.head.cas(cur, next)
             {
-                // Reproduces the exact bug from the C++ snippet:
-                // 1) Unsafe reclamation while other threads might read `(*cur).next`
-                // 2) Reading `cur.data` after freeing `cur`
-                unsafe {
-                    drop(Box::from_raw(cur)); // unsafe reclamation
-                    return Some(ptr::read(&(*cur).data));
-                }
+                drop(cur); // unsafe reclamation
+                return Some((*cur).data);
             }
         }
     }
