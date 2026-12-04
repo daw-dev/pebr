@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="180" viewBox="0 0 520 180">
+  <style>
+    .serif { font-family: "Computer Modern", "Latin Modern Roman", "Times New Roman", Georgia, serif; }
+    .mono { font-family: "Computer Modern Typewriter", "Latin Modern Mono", "Courier New", monospace; }
+    .bold { font-weight: bold; }
+    .stroke-main { stroke: #EEEEEE; stroke-width: 1.25; fill: none; }
+    .fill-main { fill: #EEEEEE; }
+  </style>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" class="fill-main" />
+    </marker>
+  </defs>
+
+  
+  <line x1="150" y1="8" x2="150" y2="50" class="stroke-main" marker-end="url(#arrow)" />
+  <text x="162" y="34" font-size="15" class="serif bold fill-main">
+    (iv) reclaim <tspan class="mono" font-weight="normal">cur</tspan>?
+  </text>
+
+  
+  <text x="150" y="67" text-anchor="middle" font-size="15" class="mono fill-main">cur</text>
+  <text x="275" y="67" text-anchor="middle" font-size="15" class="mono fill-main">next</text>
+
+  
+  <text x="35" y="94" text-anchor="middle" font-size="15" class="mono fill-main">head</text>
+  <line x1="60" y1="89" x2="122" y2="89" class="stroke-main" marker-end="url(#arrow)" />
+  <text x="90" y="79" text-anchor="middle" font-size="15" class="serif bold fill-main">(i)</text>
+
+  
+  <rect x="125" y="75" width="30" height="28" class="stroke-main" />
+  <rect x="155" y="75" width="22" height="28" class="stroke-main" />
+  <text x="140" y="94" text-anchor="middle" font-size="15" class="serif fill-main">12</text>
+  <circle cx="166" cy="89" r="3.5" class="fill-main" />
+
+  
+  <line x1="166" y1="89" x2="247" y2="89" class="stroke-main" marker-end="url(#arrow)" />
+  <text x="212" y="79" text-anchor="middle" font-size="15" class="serif bold fill-main">(ii)</text>
+
+  
+  <rect x="250" y="75" width="30" height="28" class="stroke-main" />
+  <rect x="280" y="75" width="22" height="28" class="stroke-main" />
+  <text x="265" y="94" text-anchor="middle" font-size="15" class="serif fill-main">99</text>
+  <circle cx="291" cy="89" r="3.5" class="fill-main" />
+
+  
+  <line x1="291" y1="89" x2="372" y2="89" class="stroke-main" marker-end="url(#arrow)" />
+
+  
+  <rect x="375" y="75" width="30" height="28" class="stroke-main" />
+  <rect x="405" y="75" width="22" height="28" class="stroke-main" />
+  <text x="390" y="94" text-anchor="middle" font-size="15" class="serif fill-main">37</text>
+  <circle cx="416" cy="89" r="3.5" class="fill-main" />
+
+  
+  <line x1="416" y1="89" x2="472" y2="89" class="stroke-main" marker-end="url(#arrow)" />
+
+  
+  <rect x="475" y="77" width="24" height="24" class="stroke-main" />
+  <line x1="475" y1="77" x2="499" y2="101" class="stroke-main" />
+  <line x1="499" y1="77" x2="475" y2="101" class="stroke-main" />
+
+  
+  <path d="M 42 105 C 90 175, 210 175, 252 107" class="stroke-main" marker-end="url(#arrow)" />
+  <text x="120" y="130" text-anchor="middle" font-size="15" class="serif bold fill-main">⇓ (iii) CAS</text>
+</svg>
