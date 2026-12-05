@@ -14,5 +14,9 @@
     "slidev-theme-the-unnamed": "^0.0.24",
     "slidev-theme-tokyo-night-storm": "^0.1.0",
     "vue": "^3.5.33"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "esbuild@0.25.12": true
   }
 }
