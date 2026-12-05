@@ -23,9 +23,24 @@ src: ./chapters/01.md
 Chapter 1: Problem statement and desired solution
 
 ---
-src: ./chapters/02.md
+src: ./chapters/2/treiberstack.md
+---
+
+---
+src: ./chapters/2/PBR.md
+---
+
+---
+src: ./chapters/2/EBR.md
+---
+
+---
+src: ./chapters/2/snowflake.md
 ---
 
 Chapter 2: Example and previous techniques
 
 ---
+
+# Thanks for watching
+hihi
