@@ -1,5 +1,5 @@
-# Epoch Based
-## API rules
+## Epoch-Based Reclamation
+### API rules
 EBR provides the following functions:
 <v-clicks depth="2">
 
@@ -14,9 +14,11 @@ User makes sure that:
 
 
 ---
+hideInToc: true
+---
 
-# Epoch Based
-## Push
+## Epoch-Based Reclamation
+### Push
 ````md magic-move
 ```rust {*} {lines:true}
     pub fn push(&self, data: T) {
@@ -52,8 +54,10 @@ User makes sure that:
 ````
 
 ---
+hideInToc: true
+---
 
-# Epoch Based
+## Epoch-Based Reclamation
 ## Pop
 ````md magic-move
 ```rust {*} {lines:true}
@@ -91,9 +95,11 @@ User makes sure that:
 ```
 ````
 ---
+hideInToc: true
+---
 
-# Epoch Based
-## Safety
+## Epoch-Based Reclamation
+### Safety
 We can show that Use-After-Free is prevented, thanks to *epoch consensus*.
 1. An active thread is pinned at a **local epoch**.
 2. The local epochs of the concurrent active threads might be different, but the are guaranteed not to skew too much.
@@ -101,10 +107,12 @@ We can show that Use-After-Free is prevented, thanks to *epoch consensus*.
 
 Or in other words...
 
---- 
+---
+hideInToc: true
+---
 
-# Epoch Based
-## Safety
+## Epoch-Based Reclamation
+### Safety
 
 <img src="/images/epoch_consensus.png" alt="Epoch Consensus" class="w-120 mx-auto my-4" />
 
@@ -116,9 +124,11 @@ Or in other words...
 - $F(b)$: Freeing (reclaiming) block $b$ from memory (inside collect()).
 
 ---
+hideInToc: true
+---
 
-# Epoch Based
-## Safety
+## Epoch-Based Reclamation
+### Safety
 
 The two rules in epoch consensus are:
 
@@ -126,9 +136,11 @@ The two rules in epoch consensus are:
 2. $E(e) \rightarrow G(e + 2)$: The global epoch cannot advance to $e + 2$ until every active state pinned at $e$ has ended.
 
 ---
+hideInToc: true
+---
 
-# Epoch Based
-## Remarks
+## Epoch-Based Reclamation
+### Remarks
 
 Epoch reduces synchronization cost because RAW synchronization happens not for each dereference but only at the beginning of each active state.
 

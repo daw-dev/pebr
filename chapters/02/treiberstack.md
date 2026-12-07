@@ -1,6 +1,4 @@
-# Example
-
-## Treiber's stack
+## Example: Treiber's stack
 
 ````md magic-move
 ```rust {*} {lines:true}

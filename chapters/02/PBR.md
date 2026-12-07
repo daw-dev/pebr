@@ -1,4 +1,4 @@
-# Hazard Pointers
+## Hazard Pointer
 
 ````md magic-move
 ```rust {*} {lines:true}
