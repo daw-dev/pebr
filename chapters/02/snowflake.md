@@ -24,7 +24,7 @@ It has a very similar **API** to HP, it requires the user to protect a local poi
 transition: view-transition
 ---
 
-<h1 style="view-transition-name: ebr-title">Snowflake Paths</h1>
+## Snowflake paths
 
 - **Normal execution (EBR-like)**
 - **Ejection path (Transition to HP)**
@@ -34,7 +34,7 @@ transition: view-transition
 transition: view-transition
 ---
 
-<h1 style="view-transition-name: ebr-title">Snowflake Paths</h1>
+## Snowflake paths
 
 - **Normal execution (EBR-like)**
 
@@ -52,7 +52,7 @@ transition: view-transition
 transition: view-transition
 ---
 
-<h1 style="view-transition-name: ebr-title">Snowflake Paths</h1>
+## Snowflake paths
 
 - **Normal execution (EBR-like)**
 - **Ejection path (Transition to HP)**
@@ -70,7 +70,7 @@ If a thread (say, Thread B) stalls in an active state and prevents the global ep
 transition: view-transition
 ---
 
-<h1 style="view-transition-name: ebr-title">Snowflake Paths</h1>
+## Snowflake paths
 
 - **Normal execution (EBR-like)**
 - **Ejection path (Transition to HP)**
@@ -85,12 +85,49 @@ When B resumes execution, two things can happen:
     * Snowflake's custom page fault handler catches the exception, acquires B's ejection lock, restores write permissions, cleans up the ejection state, and notifies B that it was ejected (`protect(l)` returns false).
 
 Seeing false, B aborts dereferencing `l`, calls `set_active()` to rejoin a fresh epoch, and retries its operation from the start.
+
 ---
 transition: view-transition
 ---
 
-<h1 style="view-transition-name: ebr-title">Snowflake Paths</h1>
+## Safety in paths
 
 - **Normal execution (EBR-like)**
 - **Ejection path (Transition to HP)**
 - **Recovery path**
+---
+transition: view-transition
+---
+
+## Safety in paths
+
+- **Normal execution (EBR-like)**
+
+Use-after-free is prevented the same way as with EBR: a local pointer created iniside an active state is safe to protect and dereference inside the same active state thanks to epoch consensus.
+
+- **Ejection path (Transition to HP)**
+- **Recovery path**
+---
+transition: view-transition
+---
+
+## Safety in paths
+
+- **Normal execution (EBR-like)**
+- **Ejection path (Transition to HP)**
+
+Already explained, review this part
+
+- **Recovery path**
+
+---
+
+## Drawbacks
+
+Since it was built around the .NET Core and GC, it has many constraints that make it: 
+
+* **Not widely applicable**: 
+    * **Unique owner condition**: Can't even make Triber's stack work
+    * No pointer tagging, no pointer integer casting, no heap storing of local pointers, no passing of local pointer between threads
+* **Not self-contained**: relies on custom OS-level *page fault*
+* **Not strictly robust**: because the ejection algorithm uses an "ejection lock" to coordinate.
