@@ -14,7 +14,7 @@ hideInToc: true
 
 ## Table of Contents
 
-<Toc minDepth="1" maxDepth="1" />
+<Toc />
 
 ---
 src: ./chapters/01.md
@@ -41,6 +41,7 @@ src: ./chapters/2/snowflake.md
 Chapter 2: Example and previous techniques
 
 ---
+src: ./chapters/03.md
+---
 
-# Thanks for watching
-hihi
+Chapter 3: Requirements
