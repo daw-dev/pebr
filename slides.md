@@ -20,12 +20,6 @@ hideInToc: true
 <Toc columns="2" />
 
 ---
-layout: section
----
-
-# Introduction
-
----
 src: ./chapters/01.md
 ---
 
