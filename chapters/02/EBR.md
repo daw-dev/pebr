@@ -1,5 +1,8 @@
 ## Epoch-Based Reclamation
 ### API rules
+
+It aims to improve on synchronization costs by protecting *multiple local pointers* at once.
+
 EBR provides the following functions:
 <v-clicks depth="2">
 
@@ -7,8 +10,8 @@ EBR provides the following functions:
 User makes sure that: 
     1. Shared memory is accessed only inside an active state.
     2. A local pointer created in an active state by reading shared memory, should be dereferenced only in the same active state without switching to a quiescent state.
-* `retire(l)`: Requesting the reclamation of the referent of `l`.
-* `collect()`: Reclaiming blocks that aer retired in an old enough active state.
+* `retire(l)`: Requesting the reclamation of the referent of `l` (similar to HP). It has to be called in an active state.
+* `collect()`: Reclaiming blocks that are retired in an old enough active state.
 
 </v-clicks>
 
@@ -58,7 +61,7 @@ hideInToc: true
 ---
 
 ## Epoch-Based Reclamation
-## Pop
+### Pop
 ````md magic-move
 ```rust {*} {lines:true}
     pub fn pop(&self) -> Option<T> {
@@ -85,10 +88,11 @@ hideInToc: true
             let next = (*cur).next;
             if self.head.cas(cur, next)
             {
-                set_quiescent();
-                // drop(cur);
+                let data = (*cur).data;
                 retire(cur);
-                return Some((*cur).data);
+                //drop(cur);
+                set_quiescent();
+                return Some(data);
             }
         }
     }
@@ -100,7 +104,7 @@ hideInToc: true
 
 ## Epoch-Based Reclamation
 ### Safety
-We can show that Use-After-Free is prevented, thanks to *epoch consensus*.
+We can show that use-after-free is prevented, thanks to *epoch consensus*:
 1. An active thread is pinned at a **local epoch**.
 2. The local epochs of the concurrent active threads might be different, but the are guaranteed not to skew too much.
 3. Only those pointers retired at old enough epochs are reclaimed.
@@ -120,8 +124,8 @@ hideInToc: true
 - $A(e)$: An active state of a thread pinned at local epoch $e$, bounded by its beginning $B(e)$ and its end $E(e)$.
 - $G(e)$: The global epoch advancing to value $e$.
 - $R(b)$: Retiring block $b$ (calling `retire(b)`).
-- $D(b)$: Dereferencing a pointer to block $b$ (e.g., reading b->data).
-- $F(b)$: Freeing (reclaiming) block $b$ from memory (inside collect()).
+- $D(b)$: Dereferencing a pointer to block $b$ (e.g., reading <code>b$\rightarrow$data</code>).
+- $F(b)$: Freeing (reclaiming) block $b$ from memory (inside `collect()`).
 
 ---
 hideInToc: true
@@ -144,7 +148,7 @@ hideInToc: true
 
 Epoch reduces synchronization cost because RAW synchronization happens not for each dereference but only at the beginning of each active state.
 
-More specifically, RAW synchronization is necessary at $B(e)$ to publish that the epoch $e$ is protected, thereby preventing the gloabl epoch from advancing to $e + 2$.
+More specifically, RAW synchronization is necessary at $B(e)$ to publish that the epoch $e$ is protected, thereby preventing the global epoch from advancing to $e + 2$.
 
 <v-click>
 

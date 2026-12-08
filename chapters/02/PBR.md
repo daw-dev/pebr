@@ -47,13 +47,14 @@ hideInToc: true
             if self.head.load() != cur {continue};
 
             let next = (*cur).next;
+            let data = (*cur).data;
             unprotect(cur);
 
             if self.head.cas(cur, next)
             {
                 // drop(cur); 
                 retire(cur);
-                return Some((*cur).data);
+                return Some(data);
             }
         }
     }
