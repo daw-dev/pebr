@@ -1,5 +1,5 @@
 ## Hazard Pointer scheme
-#### API rules
+### API rules
 
 * `protect(l)`: protects local pointer `l` to the shared memory.
 Only protected local pointer should be dereferenced.
@@ -19,31 +19,7 @@ It may be called by the user or by the runtime itself to guarantee robustness.
 hideInToc: true
 ---
 
-### Hazard Pointer scheme
-#### Safety
-<v-clicks>
-
-Is it safe?
-
-Yes. Let's look at the use-after-free.
-
-</v-clicks>
-
----
-hideInToc: true
----
-
-### Hazard Pointer scheme
-#### Safety
-
-
-
-
----
-hideInToc: true
----
-
-### Hazard Pointer scheme
+## Hazard Pointer scheme
 
 ````md magic-move
 ```rust {*} {lines:true}
@@ -83,3 +59,74 @@ hideInToc: true
     }
 ```
 ````
+---
+hideInToc: true
+---
+
+## Hazard Pointer scheme
+### Safety
+<v-clicks>
+
+Is it safe?
+
+Yes. Let's look at the use-after-free on our example.
+
+</v-clicks>
+
+---
+hideInToc: true
+---
+
+## Hazard Pointer scheme
+### Safety
+
+Different operations happen during `protect` and `collect`:
+
+<div class="grid grid-cols-2 gap-8 mt-4">
+  <div>
+
+  - P1. `cur` is added to the thread’s HP list.
+  - P2. It is checked whether `head` still contains `cur`, as required by the API.
+
+  </div>
+  <div>
+
+  - C1. Assume `cur` is no longer present in shared memory, as required by `retire(cur)`.
+  - C2. Read the protected pointer lists of all the threads.
+  - C3. Reclaim `cur` if it is not protected by any threads.
+
+  </div>
+</div>
+
+<div class="text-center mt-8">
+
+P1 **happens before** C2
+
+C1 **happens before** P2
+
+</div>
+
+<!--
+1. cur is published as protected and thus not reclaimed
+
+2. cur is no longer present in shared memory and thus P2 validation fails
+-->
+
+---
+hideInToc: true
+---
+
+## Hazard Pointer scheme
+### Drawbacks
+
+It is not **fast**. 
+
+For the previous case to be sound we have to issue RAW-synchronizing fences between P1 (or C1)'s write and P2 (or C2)'s read.
+
+A fence should be issued for each pointer protection and thus for each **pointer dereference**.
+
+It's also not widely applicable but 
+
+# review this
+
+<!-- We need the cpus to flush their store buffers to ensure the correct ordering of these operations-->
