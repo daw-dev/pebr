@@ -87,3 +87,9 @@ impl<T> Stack<T> {
 }
 ```
 ````
+
+<!--
+The load needs to be there to prevent the compiler to optimize out the read and fetch it from cache instead of memory.
+
+Another thread might concurrently read (*cur).next;
+-->

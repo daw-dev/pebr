@@ -14,6 +14,8 @@ Then the global epoch can be advanced and retired blocks be reclaimed, thereby g
 </v-clicks>
 
 ---
+hideInToc: true
+---
 
 ## So, how does it ACTUALLY works
 
@@ -22,6 +24,7 @@ It has a very similar **API** to HP, it requires the user to protect a local poi
 
 ---
 transition: view-transition
+hideInToc: true
 ---
 
 ## Snowflake paths
@@ -32,6 +35,7 @@ transition: view-transition
 
 ---
 transition: view-transition
+hideInToc: true
 ---
 
 ## Snowflake paths
@@ -50,6 +54,7 @@ transition: view-transition
 
 ---
 transition: view-transition
+hideInToc: true
 ---
 
 ## Snowflake paths
@@ -68,6 +73,7 @@ If a thread (say, Thread B) stalls in an active state and prevents the global ep
 
 ---
 transition: view-transition
+hideInToc: true
 ---
 
 ## Snowflake paths
@@ -88,6 +94,7 @@ Seeing false, B aborts dereferencing `l`, calls `set_active()` to rejoin a fresh
 
 ---
 transition: view-transition
+hideInToc: true
 ---
 
 ## Safety in paths
@@ -97,6 +104,7 @@ transition: view-transition
 - **Recovery path**
 ---
 transition: view-transition
+hideInToc: true
 ---
 
 ## Safety in paths
@@ -109,6 +117,7 @@ Use-after-free is prevented the same way as with EBR: a local pointer created in
 - **Recovery path**
 ---
 transition: view-transition
+hideInToc: true
 ---
 
 ## Safety in paths
@@ -120,6 +129,8 @@ Already explained, review this part
 
 - **Recovery path**
 
+---
+hideInToc: true
 ---
 
 ## Drawbacks
