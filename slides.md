@@ -9,9 +9,11 @@ hideInToc: true
 
 ## Presented by **Bogni Francesco & Dalla Betta Davide**
 
-<div class="absolute right-8 bottom-8 flex flex-col items-center gap-2">
-  <img src="./images/qr-pebr.svg" alt="QR code to daw-dev.github.io/pebr" class="h-28 w-28 rounded-lg bg-white p-1 shadow-lg" />
-  <span class="text-xs text-gray-400">daw-dev.github.io/pebr</span>
+<div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5">
+  <div class="rounded-xl bg-[#f5f2fc] p-0.75 border-2 border-[#bb9af7]">
+    <img src="./images/qr-pebr.svg" alt="QR code to daw-dev.github.io/pebr" class="h-24 w-24" />
+  </div>
+  <span class="text-xs tracking-wide text-[#a9b1d6]">daw-dev.github.io/pebr</span>
 </div>
 
 ---
