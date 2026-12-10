@@ -1,6 +1,8 @@
 ## Hazard Pointer scheme
 ### API rules
 
+<v-clicks depth="2">
+
 * `protect(l)`: protects local pointer `l` to the shared memory.
 Only protected local pointer should be dereferenced.
 It adds `l` to the calling thread’s *hazard pointer* list. After protection, the
@@ -11,6 +13,8 @@ The user is required to make sure a pointer is unlinked (no longer present in sh
 It adds `l` to the calling thread’s thread-local reclamation list.
 * `collect()`: reclaiming the retired blocks that are no longer protected by any threads, i.e., those pointers in the reclamation list but not in any thread’s protected pointer lists.
 It may be called by the user or by the runtime itself to guarantee robustness.
+
+</v-clicks>
 
 
 <!-- No longer present in shared memory for treiber's stack means that cas has been performed and the node is not reachable-->

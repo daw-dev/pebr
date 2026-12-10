@@ -18,10 +18,12 @@ User makes sure that:
 
 ---
 hideInToc: true
+layout: two-cols-header
 ---
 
 ## Epoch-Based Reclamation
-### Push
+
+::left::
 ````md magic-move
 ```rust {*} {lines:true}
     pub fn push(&self, data: T) {
@@ -41,6 +43,7 @@ hideInToc: true
 ```rust {*} {lines:true}
     pub fn push(&self, data: T) {
         let node = Node::new(data);
+
         set_active();
         loop {
             let cur = self.head.load();
@@ -56,12 +59,8 @@ hideInToc: true
 ```
 ````
 
----
-hideInToc: true
----
+::right::
 
-## Epoch-Based Reclamation
-### Pop
 ````md magic-move
 ```rust {*} {lines:true}
     pub fn pop(&self) -> Option<T> {
@@ -89,8 +88,7 @@ hideInToc: true
             if self.head.cas(cur, next)
             {
                 let data = (*cur).data;
-                retire(cur);
-                //drop(cur);
+                retire(cur); // replaces drop(cur)
                 set_quiescent();
                 return Some(data);
             }
@@ -98,6 +96,12 @@ hideInToc: true
     }
 ```
 ````
+<style>
+.two-cols-header {
+  column-gap: 20px; /* Adjust the gap size as needed */
+}
+</style>
+
 ---
 hideInToc: true
 ---

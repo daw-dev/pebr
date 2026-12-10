@@ -1,6 +1,5 @@
 ## Example: Treiber's stack
 
-````md magic-move
 ```rust {*} {lines:true}
 struct Node<T> {
     data: T,
@@ -11,17 +10,13 @@ struct Stack<T> {
     head: Atomic<*mut Node<T>>, // initially null
 }
 ```
-```rust {*} {lines:true}
-impl<T> Stack<T> {
-    pub fn push(&self, data: T) {
-        todo!()
-    }
 
-    pub fn pop(&self) -> Option<T> {
-        todo!()
-    }
-}
-```
+---
+hideInToc: true
+layout: two-cols-header
+---
+## Example: Treiber's stack
+::left::
 ```rust {*} {lines:true}
 impl<T> Stack<T> {
     pub fn push(&self, data: T) {
@@ -37,29 +32,11 @@ impl<T> Stack<T> {
             }
         }
     }
-
-    pub fn pop(&self) -> Option<T> {
-        todo!()
-    }
 }
 ```
+::right::
 ```rust {*} {lines:true}
 impl<T> Stack<T> {
-    pub fn push(&self, data: T) {
-        // ...
-    }
-
-    pub fn pop(&self) -> Option<T> {
-        todo!()
-    }
-}
-```
-```rust {*} {lines:true}
-impl<T> Stack<T> {
-    pub fn push(&self, data: T) {
-        // ...
-    }
-
     pub fn pop(&self) -> Option<T> {
         loop {
             let cur = self.head.load();
@@ -75,19 +52,13 @@ impl<T> Stack<T> {
     }
 }
 ```
-```rust {*} {lines:true}
-impl<T> Stack<T> {
-    pub fn push(&self, data: T) {
-        // ...
-    }
 
-    pub fn pop(&self) -> Option<T> {
-        // ...
-    }
+<style>
+.two-cols-header {
+  column-gap: 20px; /* Adjust the gap size as needed */
 }
-```
-````
 
+</style>
 <!--
 The load needs to be there to prevent the compiler to optimize out the read and fetch it from cache instead of memory.
 
