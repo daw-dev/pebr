@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1844" height="506" viewBox="0 0 1844 506" role="img" aria-labelledby="title desc">
+  <title id="title">PEBR hazard-epoch consensus event graph</title>
+  <desc id="desc">The event graph for retirement, protection, dereference, unprotection, and reclamation in PEBR.</desc>
+  <defs>
+    <marker id="arrow-black" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0L9 4L0 8Z" fill="#e7eaf3"/></marker>
+    <marker id="arrow-red" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0L9 4L0 8Z" fill="#f22"/></marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0L9 4L0 8Z" fill="#18c928"/></marker>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0L9 4L0 8Z" fill="#124dff"/></marker>
+    <marker id="arrow-orange" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0L9 4L0 8Z" fill="#c8792a"/></marker>
+    <style>
+      text{font-family:Georgia,"Times New Roman",serif;fill:#e7eaf3}
+      .label{font-size:32px;text-anchor:middle;dominant-baseline:central}
+      .edge{fill:none;stroke:#e7eaf3;stroke-width:1.6;marker-end:url(#arrow-black)}
+      .red{stroke:#f22;marker-end:url(#arrow-red)}
+      .green{stroke:#18c928;marker-end:url(#arrow-green)}
+      .blue{stroke:#124dff;marker-end:url(#arrow-blue)}
+      .orange{stroke:#c8792a;marker-end:url(#arrow-orange)}
+      .box{fill:none;stroke:#aab3c8;stroke-width:1.5}
+      .small{font-size:30px}
+    </style>
+  </defs>
+
+  <!-- Thread A order -->
+  <path class="edge" d="M207 55H267"/>
+  <path class="edge red" d="M352 55H418"/>
+  <path class="edge red" d="M617 55H666"/>
+  <path class="edge" d="M773 55H798"/>
+
+  <!-- Global epoch order -->
+  <path class="edge" d="M137 198H235M307 198H460M536 198H650M730 198H872M952 198H1102M1186 198H1298M1354 198H1473M1565 198H1670"/>
+
+  <!-- Thread B order -->
+  <path class="edge" d="M401 346H472"/>
+  <path class="edge green" d="M557 346H617"/>
+  <path class="edge green" d="M815 346H872"/>
+  <path class="edge" d="M978 346H1018"/>
+  <path class="edge blue" d="M1318 346H1438M1620 346H1702"/>
+
+  <!-- Epoch-consensus edges -->
+  <path class="edge" d="M104 170L155 85"/>
+  <path class="edge" d="M271 228L366 320"/>
+  <path class="edge red" d="M455 78L498 169"/>
+  <path class="edge red" d="M498 226L575 319"/>
+  <path class="edge" d="M837 78L912 169"/>
+  <path class="edge green" d="M659 319L690 228"/>
+  <path class="edge green" d="M690 226L777 319"/>
+  <path class="edge" d="M1058 319L1144 228"/>
+  <path class="edge blue" d="M1480 304L1519 228"/>
+  <path class="edge blue" d="M1519 228L1579 319"/>
+
+  <!-- Protected dereference interval -->
+  <path class="edge orange" d="M515 375L838 465"/>
+  <path class="edge orange" d="M940 465L1253 377"/>
+
+  <!-- Thread A events -->
+  <text class="label" x="165" y="54">B(0)</text>
+  <text class="label" x="310" y="54">R(<tspan font-style="italic">b</tspan>)</text>
+  <text class="label" x="455" y="54">E(0)</text>
+  <text class="label" x="575" y="54">B(2)</text>
+  <text class="label" x="714" y="54">¬P(<tspan font-style="italic">b</tspan>)</text>
+  <text class="label" x="837" y="54">E(2)</text>
+
+  <!-- Global epochs -->
+  <text class="label" x="103" y="198">G(0)</text>
+  <text class="label" x="271" y="198">G(1)</text>
+  <text class="label" x="498" y="198">G(2)</text>
+  <text class="label" x="690" y="198">G(3)</text>
+  <text class="label" x="912" y="198">G(4)</text>
+  <text class="label" x="1144" y="198">G(5)</text>
+  <text class="label" x="1328" y="198">···</text>
+  <text class="label" x="1519" y="198">G(10)</text>
+  <text class="label" x="1717" y="198">G(11)</text>
+
+  <!-- Thread B events -->
+  <text class="label" x="368" y="346">B(1)</text>
+  <rect class="box" x="473" y="317" width="83" height="57"/>
+  <text class="label" x="514.5" y="346">P(<tspan font-style="italic">b</tspan>)</text>
+  <rect class="box" x="618" y="317" width="83" height="57"/>
+  <text class="label" x="659.5" y="346">E(1)</text>
+  <text class="label" x="777" y="346">B(3)</text>
+  <rect class="box" x="873" y="317" width="104" height="57"/>
+  <text class="label" x="925" y="346">¬F(<tspan font-style="italic">b</tspan>)</text>
+  <text class="label" x="1058" y="346">E(3)</text>
+  <rect class="box" x="1234" y="317" width="82" height="57"/>
+  <text class="label" x="1275" y="346">P̄(<tspan font-style="italic">b</tspan>)</text>
+  <rect class="box" x="1439" y="317" width="82" height="57"/>
+  <text class="label" x="1480" y="346">E(8)</text>
+  <text class="label" x="1579" y="346">B(10)</text>
+  <rect class="box" x="1703" y="317" width="82" height="57"/>
+  <text class="label" x="1744" y="346">F(<tspan font-style="italic">b</tspan>)</text>
+
+  <!-- Dereference -->
+  <rect class="box" x="850" y="440" width="90" height="57"/>
+  <text class="label" x="895" y="469">D(<tspan font-style="italic">b</tspan>)</text>
+</svg>
