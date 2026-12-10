@@ -143,6 +143,12 @@ The two rules in epoch consensus are:
 1. $G(e) \rightarrow B(e)$: A thread cannot start an active state pinned at $e$ until the global epoch has reached $e$.
 2. $E(e) \rightarrow G(e + 2)$: The global epoch cannot advance to $e + 2$ until every active state pinned at $e$ has ended.
 
+Freed blocks only at $f - 3$ epoch.
+
+<!--
+go back one slide
+-->
+
 ---
 hideInToc: true
 ---

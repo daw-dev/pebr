@@ -130,8 +130,4 @@ For the previous case to be sound we have to issue RAW-synchronizing fences betw
 
 A fence should be issued for each pointer protection and thus for each **pointer dereference**.
 
-It's also not widely applicable but 
-
-# review this
-
 <!-- We need the cpus to flush their store buffers to ensure the correct ordering of these operations-->
