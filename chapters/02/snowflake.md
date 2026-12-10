@@ -92,47 +92,6 @@ When B resumes execution, two things can happen:
 
 Seeing false, B aborts dereferencing `l`, calls `set_active()` to rejoin a fresh epoch, and retries its operation from the start.
 
----
-transition: view-transition
-hideInToc: true
----
-
-## Safety in paths
-
-- **Normal execution (EBR-like)**
-- **Ejection path (Transition to HP)**
-- **Recovery path**
----
-transition: view-transition
-hideInToc: true
----
-
-## Safety in paths
-
-- **Normal execution (EBR-like)**
-
-Use-after-free is prevented the same way as with EBR: a local pointer created iniside an active state is safe to protect and dereference inside the same active state thanks to epoch consensus.
-
-- **Ejection path (Transition to HP)**
-- **Recovery path**
----
-transition: view-transition
-hideInToc: true
----
-
-## Safety in paths
-
-- **Normal execution (EBR-like)**
-- **Ejection path (Transition to HP)**
-
-Already explained, review this part
-
-- **Recovery path**
-
----
-hideInToc: true
----
-
 ## Drawbacks
 
 Since it was built around the .NET Core and GC, it has many constraints that make it: 
